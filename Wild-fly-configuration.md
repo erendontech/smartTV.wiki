@@ -5,8 +5,8 @@
 5.- Extract the *.tar.gz file<br/>
 6.- Put the jar mysql-connector-java-8.0.17.jar inside the folder created<br/>
 7.- Create a file with the following name: module.xml<br/>
-8.- Put the following code inside the modele.xml<br/>
-<module xmlns="urn:jboss:module:1.5" name="com.mysql">
+8.- Put the following code inside the module.xml<br/>
+`<module xmlns="urn:jboss:module:1.5" name="com.mysql"><br/>
     <resources>
         <resource-root path="mysql-connector-java-8.0.17.jar" />
     </resources>
@@ -14,4 +14,4 @@
         <module name="javax.api"/>
         <module name="javax.transaction.api"/>
     </dependencies>
-</module>
+</module>`
