@@ -15,3 +15,27 @@
         <module name="javax.transaction.api"/>
     </dependencies>
 </module>`
+
+9.- Add the driver of mysql in the `standalone.xml` path  %WILDFLY_HOME%\standalone\configuration
+
+`                <drivers>
+                    <driver name="h2" module="com.h2database.h2">
+                        <xa-datasource-class>org.h2.jdbcx.JdbcDataSource</xa-datasource-class>
+                    </driver>
+                    <driver name="mysql" module="com.mysql">
+                        <driver-class>com.mysql.cj.jdbc.Driver</driver-class>
+                        <xa-datasource-class>com.mysql.cj.jdbc.MysqlXADataSource</xa-datasource-class>
+                    </driver>
+                </drivers>`
+
+10.- Create the data source in the `standalone.xml` path  %WILDFLY_HOME%\standalone\configuration
+
+
+`<datasource jndi-name="java:jboss/datasources/stvcDB" pool-name="stvcDB" enabled="true" use-java-context="true" statistics-enabled="${wildfly.datasources.statistics-enabled:${wildfly.statistics-enabled:false}}">
+                    <connection-url>jdbc:mysql://localhost:3306/stvc?serverTimezone=UTC</connection-url>
+                    <driver>mysql</driver>
+                    <security>
+                        <user-name>root</user-name>
+                        <password>admin</password>
+                    </security>
+                </datasource>`
